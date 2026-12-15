@@ -16,6 +16,7 @@
       --subtle:   #3a3835;
       --accent:   #c9a96e;
       --accent2:  #e8d5b0;
+      --neon:     #f0c674;
       --serif:    'Instrument Serif', Georgia, serif;
       --sans:     'DM Sans', sans-serif;
       --mono:     'DM Mono', monospace;
@@ -155,8 +156,86 @@
     .btn-cv:hover { border-color: rgba(201,169,110,0.5); color: var(--text); transform: translateY(-2px); }
     .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+    /* ===== COMPÉTENCES (GRILLE 3 PAR LIGNE) ===== */
+    #competences { padding: 100px 0 40px; scroll-margin-top: 70px; position: relative; z-index: 1; }
+    .section-eyebrow {
+      font-family: var(--mono); font-size: 11px; color: var(--accent);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 60px; }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(36px, 5.5vw, 56px);
+      font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 14px;
+    }
+    .section-title em { font-style: italic; color: var(--accent); }
+    .section-desc { font-size: 15.5px; color: var(--muted); max-width: 580px; line-height: 1.7; margin-bottom: 44px; }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px 26px 24px;
+      transition: border-color 0.3s ease, box-shadow 0.35s ease, background 0.3s ease;
+    }
+    .card:hover {
+      border-color: var(--neon); background: var(--surface2);
+      box-shadow:
+        0 0 0 1px var(--neon),
+        0 0 14px rgba(240,198,116,0.5),
+        0 0 36px rgba(240,198,116,0.24),
+        inset 0 0 18px rgba(240,198,116,0.07);
+    }
+    .card-num { font-family: var(--mono); font-size: 11px; color: var(--subtle); margin-bottom: 14px; transition: color 0.3s; }
+    .card:hover .card-num { color: var(--neon); }
+    .card-title { font-family: var(--serif); font-size: 22px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 16px; }
+
+    .skills { list-style: none; display: grid; gap: 9px; margin-bottom: 24px; }
+    .skills li { position: relative; padding-left: 20px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .skills li::before {
+      content: ''; position: absolute; left: 0; top: 0.5em;
+      width: 10px; height: 6px;
+      border-left: 2px solid var(--neon); border-bottom: 2px solid var(--neon);
+      transform: rotate(-45deg);
+    }
+
+    .proofs { margin-top: auto; border-top: 1px solid var(--border); padding-top: 16px; display: grid; gap: 8px; }
+    .proofs-label { font-family: var(--mono); font-size: 10.5px; color: var(--subtle); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+    .proof {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 14px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text);
+      transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
+    }
+    .proof small { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; line-height: 1.4; }
+    .proof b { font-weight: 600; font-size: 13.5px; }
+    .proof i { font-style: normal; font-size: 16px; color: var(--muted); transition: all 0.25s; flex-shrink: 0; }
+    .proof:hover { border-color: var(--neon); box-shadow: 0 0 14px rgba(240,198,116,0.25); transform: translateY(-1px); }
+    .proof:hover i { color: var(--neon); transform: rotate(-45deg); }
+    .proof:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* CARTE « TOUS MES PROJETS » (6e case de la grille) */
+    .card-cta {
+      justify-content: center; align-items: flex-start; gap: 14px;
+      border-style: dashed; background: transparent;
+      text-decoration: none; color: inherit;
+    }
+    .card-cta .card-title { margin-bottom: 0; }
+    .card-cta p { font-size: 13.5px; color: var(--muted); }
+    .card-cta .go { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.06em; transition: color 0.3s; }
+    .card-cta:hover .go { color: var(--neon); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease, box-shadow 0.35s ease, background 0.3s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
     /* FOOTER */
-    footer { padding: 22px 0; border-top: 1px solid var(--border); position: relative; z-index: 1; }
+    footer { padding: 22px 0; border-top: 1px solid var(--border); position: relative; z-index: 1; margin-top: 60px; }
     footer .container { display: flex; justify-content: space-between; align-items: center; }
     footer p { font-size: 13px; color: var(--muted); }
     footer span { font-family: var(--mono); font-size: 11px; color: var(--subtle); }
@@ -168,13 +247,18 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; }
-      .stage { opacity: 1 !important; transform: none !important; }
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .stage, .reveal { opacity: 1 !important; transform: none !important; }
     }
 
     /* écrans trop bas : on laisse la hauteur s'adapter */
     @media (max-height: 620px) {
       .stage { aspect-ratio: auto; width: min(1180px, 100%); }
+    }
+
+    /* tablette : 2 par ligne */
+    @media (max-width: 980px) {
+      .comp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     /* mobile / tablette étroite : les deux colonnes s'empilent */
@@ -186,8 +270,13 @@
       .role { font-size: 32px; }
       .desc { font-size: 15px; }
       .info-row { padding: 12px 0; }
-      .nav-links a { padding: 6px 10px; }
+      .nav-links a { padding: 6px 9px; font-size: 12px; }
       footer .container { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    /* téléphone : 1 par ligne */
+    @media (max-width: 640px) {
+      .comp-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -199,6 +288,7 @@
       <ul class="nav-links">
         <li><a href="index.html" class="active">Revenir à l'accueil</a></li>
         <li><a href="projet.html">Projets</a></li>
+        <li><a href="#competences">Compétences</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -250,6 +340,17 @@
     </section>
   </main>
 
+  <!-- ===== COMPÉTENCES ===== -->
+  <section id="competences">
+    <div class="container">
+      <p class="section-eyebrow">Compétences</p>
+      <h2 class="section-title">Mes <em>compétences.</em></h2>
+      <p class="section-desc">Les compétences du référentiel BTS SIO que mon portfolio met en évidence. Un clic sur un projet l'ouvre directement.</p>
+
+      <div class="comp-grid" id="grid"></div>
+    </div>
+  </section>
+
   <footer>
     <div class="container">
       <p>© 2026 Thomas Lucas</p>
@@ -262,6 +363,106 @@
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 40);
     });
+
+    /* ------------------------------------------------------------
+       COMPÉTENCES : modifie ici le texte ou les liens.
+       - Projets du lycée : lien direct vers le site / PDF / GitHub (nouvel onglet)
+       - Projets de stage : pas de lien externe, donc ouvre projet.html
+         et descend directement sur la bonne carte.
+       ------------------------------------------------------------ */
+    const WORDPRESS = "https://levygirard-ecpxo.wordpress.com/";
+    const CASSEBRIQUE = "https://github.com/levygrd/cassebriques";
+    const VEILLE = "https://drive.google.com/file/d/1h_LN5QAZpbWKG7hTbYAKfWu3bkVbvauh/view?usp=drive_link";
+    const GLPI = "https://drive.google.com/file/d/12BUcsizL25xF0mVk_8f5cad1yHwO5uyE/view?usp=drive_link";
+
+    const competences = [
+      {
+        title: "Gérer le patrimoine informatique",
+        skills: [
+          "Recenser et identifier les ressources numériques",
+          "Mettre en place et vérifier les niveaux d'habilitation associés à un service"
+        ],
+        proofs: [
+          { label: "Mon GLPI", note: "Le GLPI - Projet Lycée", href: GLPI, ext: true },
+          { label: "Installation de poste", note: "Stage — mairie", href: "projet.html#stage-poste" }
+        ]
+      },
+      {
+        title: "Répondre aux incidents et aux demandes d'assistance et d'évolution",
+        skills: [
+          "Collecter, suivre et orienter des demandes",
+          "Traiter des demandes concernant les services réseau et système, applicatifs"
+        ],
+        proofs: [
+          { label: "Mon GLPI", note: "Le GLPI - Projet Lycée", href: GLPI, ext: true },
+          { label: "Support utilisateurs", note: "Stage — tickets entreprises et écoles", href: "projet.html#stage-tickets" },
+          { label: "Installation d'une box", note: "Stage — réseau de la mairie", href: "projet.html#stage-box" }
+        ]
+      },
+      {
+        title: "Développer la présence en ligne de l'organisation",
+        skills: [
+          "Participer à l'évolution d'un site Web exploitant les données de l'organisation"
+        ],
+        proofs: [
+          { label: "Site WordPress", note: "Agence de voyage", href: WORDPRESS, ext: true }
+        ]
+      },
+      {
+        title: "Mettre à disposition des utilisateurs un service informatique",
+        skills: [
+          "Déployer un service"
+        ],
+        proofs: [
+          { label: "Configuration de Windows", note: "Stage — applications de l'entreprise", href: "projet.html#stage-windows" },
+          { label: "Installation de poste", note: "Stage — mairie", href: "projet.html#stage-poste" },
+          { label: "Installation d'une box", note: "Stage — mairie", href: "projet.html#stage-box" }
+        ]
+      },
+      {
+        title: "Organiser son développement professionnel",
+        skills: [
+          "Mettre en œuvre des outils et stratégies de veille informationnelle",
+          "Gérer son identité professionnelle"
+        ],
+        proofs: [
+          { label: "Veille — IA générative", note: "Veille technologique", href: VEILLE, ext: true },
+          { label: "CasseBrique", note: "Code partagé sur GitHub", href: CASSEBRIQUE, ext: true }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById('grid');
+    const cards = competences.map((c, i) => `
+      <article class="card reveal" style="transition-delay:${(i % 3) * 0.08}s">
+        <p class="card-num">${String(i + 1).padStart(2, '0')}</p>
+        <h3 class="card-title">${c.title}</h3>
+        <ul class="skills">${c.skills.map(s => `<li>${s}</li>`).join('')}</ul>
+        <div class="proofs">
+          <p class="proofs-label">Dans mon portfolio</p>
+          ${c.proofs.map(p => `
+            <a class="proof" href="${p.href}"${p.ext ? ' target="_blank" rel="noreferrer"' : ''}>
+              <span><b>${p.label}</b><small>${p.note}</small></span>
+              <i>↗</i>
+            </a>`).join('')}
+        </div>
+      </article>`).join('');
+
+    const cta = `
+      <a class="card card-cta reveal" href="projet.html" style="transition-delay:0.16s">
+        <p class="card-num">+</p>
+        <h3 class="card-title">Tous mes projets</h3>
+        <p>Lycée et stage, au même endroit.</p>
+        <span class="go">VOIR LA PAGE PROJETS →</span>
+      </a>`;
+
+    grid.innerHTML = cards + cta;
+
+    /* Apparition au scroll */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>

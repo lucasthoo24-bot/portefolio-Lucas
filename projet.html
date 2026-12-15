@@ -22,6 +22,7 @@
       --mono:     'DM Mono', monospace;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     body::before {
       content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.025;
@@ -89,11 +90,13 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; text-decoration: none; color: inherit; display: block;
       overflow: hidden;
+      scroll-margin-top: 120px;
       transition: border-color 0.3s ease, box-shadow 0.35s ease, background 0.3s ease;
     }
-    /* CONTOUR NÉON DORÉ AU SURVOL */
+    /* CONTOUR NÉON DORÉ AU SURVOL (et sur la carte ciblée par un lien de compétence) */
     .project-card:hover,
-    .project-card:focus-visible {
+    .project-card:focus-visible,
+    .project-card:target {
       z-index: 2;
       outline: none;
       border-color: var(--neon);
@@ -110,9 +113,11 @@
       transition: background 0.3s;
     }
     .project-inner.no-arrow { grid-template-columns: 1fr; }
-    .project-card:hover .project-inner { background: var(--surface2); }
+    .project-card:hover .project-inner,
+    .project-card:target .project-inner { background: var(--surface2); }
     .project-num { font-family: var(--mono); font-size: 11px; color: var(--subtle); margin-bottom: 12px; transition: color 0.3s; }
-    .project-card:hover .project-num { color: var(--neon); }
+    .project-card:hover .project-num,
+    .project-card:target .project-num { color: var(--neon); }
     .project-title { font-family: var(--serif); font-size: 24px; font-weight: 400; letter-spacing: -0.01em; margin-bottom: 12px; line-height: 1.2; }
     .project-desc { color: var(--muted); font-size: 14.5px; line-height: 1.7; margin-bottom: 24px; max-width: 520px; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -147,13 +152,14 @@
     .project-card.reveal.in { transition-delay: 0s; }
 
     @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; }
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .section-eyebrow, h1, .page-desc, .reveal { opacity: 1 !important; transform: none !important; }
     }
     @media (max-width: 620px) {
       .project-inner { grid-template-columns: 1fr; padding: 28px 24px; }
       .project-arrow { display: none; }
       .divider { margin: 56px 0 48px; }
+      .nav-links a { padding: 6px 9px; font-size: 12px; }
       footer .container { flex-direction: column; gap: 8px; text-align: center; }
     }
   </style>
@@ -166,6 +172,7 @@
       <ul class="nav-links">
         <li><a href="index.html">Revenir à l'accueil</a></li>
         <li><a href="projet.html" class="active">Projets</a></li>
+        <li><a href="index.html#competences">Compétences</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -188,7 +195,7 @@
 
       <div class="projects-list">
 
-        <a href="https://levygirard-ecpxo.wordpress.com/" target="_blank" rel="noreferrer" class="project-card reveal">
+        <a id="wordpress" href="https://levygirard-ecpxo.wordpress.com/" target="_blank" rel="noreferrer" class="project-card reveal">
           <div class="project-inner">
             <div>
               <p class="project-num">001</p>
@@ -203,7 +210,7 @@
           </div>
         </a>
 
-        <a href="https://github.com/levygrd/cassebriques" target="_blank" rel="noreferrer" class="project-card reveal reveal-d1">
+        <a id="cassebrique" href="https://github.com/levygrd/cassebriques" target="_blank" rel="noreferrer" class="project-card reveal reveal-d1">
           <div class="project-inner">
             <div>
               <p class="project-num">002</p>
@@ -219,7 +226,7 @@
           </div>
         </a>
 
-        <a href="https://drive.google.com/file/d/1h_LN5QAZpbWKG7hTbYAKfWu3bkVbvauh/view?usp=drive_link" target="_blank" rel="noreferrer" class="project-card reveal reveal-d2">
+        <a id="veille" href="https://drive.google.com/file/d/1h_LN5QAZpbWKG7hTbYAKfWu3bkVbvauh/view?usp=drive_link" target="_blank" rel="noreferrer" class="project-card reveal reveal-d2">
           <div class="project-inner">
             <div>
               <p class="project-num">003</p>
@@ -235,7 +242,7 @@
           </div>
         </a>
 
-        <a href="https://drive.google.com/file/d/12BUcsizL25xF0mVk_8f5cad1yHwO5uyE/view?usp=drive_link" target="_blank" rel="noreferrer" class="project-card reveal reveal-d3">
+        <a id="glpi" href="https://drive.google.com/file/d/12BUcsizL25xF0mVk_8f5cad1yHwO5uyE/view?usp=drive_link" target="_blank" rel="noreferrer" class="project-card reveal reveal-d3">
           <div class="project-inner">
             <div>
               <p class="project-num">004</p>
@@ -262,7 +269,7 @@
 
       <div class="projects-list">
 
-        <div class="project-card reveal" tabindex="0">
+        <div id="stage-poste" class="project-card reveal" tabindex="0">
           <div class="project-inner no-arrow">
             <div>
               <p class="project-num">001</p>
@@ -276,7 +283,7 @@
           </div>
         </div>
 
-        <div class="project-card reveal reveal-d1" tabindex="0">
+        <div id="stage-windows" class="project-card reveal reveal-d1" tabindex="0">
           <div class="project-inner no-arrow">
             <div>
               <p class="project-num">002</p>
@@ -290,7 +297,7 @@
           </div>
         </div>
 
-        <div class="project-card reveal reveal-d2" tabindex="0">
+        <div id="stage-box" class="project-card reveal reveal-d2" tabindex="0">
           <div class="project-inner no-arrow">
             <div>
               <p class="project-num">003</p>
@@ -304,7 +311,7 @@
           </div>
         </div>
 
-        <div class="project-card reveal reveal-d3" tabindex="0">
+        <div id="stage-tickets" class="project-card reveal reveal-d3" tabindex="0">
           <div class="project-inner no-arrow">
             <div>
               <p class="project-num">004</p>
